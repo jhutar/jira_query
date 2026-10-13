@@ -7,14 +7,15 @@
 
 set -eu
 
-if [ "$#" -ne 2 ]; then
-    echo "Usage: $0 <epic-id> <project-name>" >&2
-    echo "Example: $0 KONFLUX-1234 'Deploy Python pipeline probe to kflux-lw-p01 cluster'" >&2
+if [ "$#" -ne 2 -a "$#" -ne 3 ]; then
+    echo "Usage: $0 <epic-id> <project-name> [<story-points>]" >&2
+    echo "Example: $0 KONFLUX-1234 'Deploy Python pipeline probe to kflux-lw-p01 cluster' 1" >&2
     exit 1
 fi
 
 EPIC="$1"
 PROJECT_NAME="$2"
+STORY_POINTS="${3:-2}"
 
 # Project key is the part of the epic ID before the dash (e.g. KONFLUX-1234 -> KONFLUX)
 PROJECT_KEY="${EPIC%%-*}"
@@ -44,5 +45,5 @@ jira-cli create \
     --description "$DESCRIPTION" \
     --assignee "jhutar@redhat.com" \
     --type Task \
-    --story-points 2 \
+    --story-points "$STORY_POINTS" \
     --epic "$EPIC"
