@@ -22,20 +22,20 @@ PROJECT_KEY="${EPIC%%-*}"
 
 SUMMARY="Tech Lead duties for '$PROJECT_NAME' (reviews, direction, unblocking)"
 
-DESCRIPTION="Summary:
+DESCRIPTION="### Summary
 Recurring technical leadership activities for project '$PROJECT_NAME' tracked in epic $EPIC.
 
-Scope:
+### Scope
 - Architecture and direction discussions with the team
 - Code and PR reviews
 - Consultation on design decisions, trade-offs, and priorities
 - Helping remove blockers and aligning with other teams
 - Spreading context (roadmap, constraints, decisions) across the team
 
-Out of scope:
+### Out of scope
 - Hands-on implementation work (tracked in separate tickets)
 
-Expected outcome:
+### Expected outcome
 Team can make sound technical decisions faster and stays aligned
 with overall direction."
 
@@ -46,4 +46,4 @@ jira-cli create \
     --assignee "jhutar@redhat.com" \
     --type Task \
     --story-points "$STORY_POINTS" \
-    --epic "$EPIC"
+    --parent "$EPIC"
