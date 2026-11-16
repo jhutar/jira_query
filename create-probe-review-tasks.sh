@@ -5,6 +5,7 @@
 
 set -eu
 
+EPIC="KONFLUX-16305"
 DESCRIPTION=$(cat <<'EOF'
 Goal of this task is to regularly ensure our Konflux Probe runs are running
 fine, errors are recognized and reported if it makes sense.
@@ -29,6 +30,6 @@ h2. Acceptance criteria
 EOF
 )
 
-jira-cli create --project KONFLUX --summary "Probe results investigation, Mon, week of $(date -I)" --assignee "jhutar@redhat.com" --components Performance --status "In Progress" --type Task --story-points 1 --sprint-current --description "$DESCRIPTION" --epic KONFLUX-14182
-jira-cli create --project KONFLUX --summary "Probe results investigation, Wed, week of $(date -I)" --assignee "cmusali@redhat.com" --components Performance --status "New" --type Task --story-points 1 --sprint-current --description "$DESCRIPTION" --epic KONFLUX-14182
-jira-cli create --project KONFLUX --summary "Probe results investigation, Fri, week of $(date -I)" --assignee "smodak@redhat.com" --components Performance --status "New" --type Task --story-points 1 --sprint-current --description "$DESCRIPTION" --epic KONFLUX-14182
+jira-cli create --project KONFLUX --summary "Probe results investigation, Mon, week of $(date -I)" --assignee "jhutar@redhat.com" --components Performance --status "In Progress" --type Task --story-points 1 --sprint-current --description "$DESCRIPTION" --epic "$EPIC"
+###jira-cli create --project KONFLUX --summary "Probe results investigation, Wed, week of $(date -I)" --assignee "cmusali@redhat.com" --components Performance --status "New" --type Task --story-points 1 --sprint-current --description "$DESCRIPTION" --epic "$EPIC"
+###jira-cli create --project KONFLUX --summary "Probe results investigation, Fri, week of $(date -I)" --assignee "smodak@redhat.com" --components Performance --status "New" --type Task --story-points 1 --sprint-current --description "$DESCRIPTION" --epic "$EPIC"
