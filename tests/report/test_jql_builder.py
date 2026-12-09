@@ -18,6 +18,11 @@ class TestBuildCompletedJql:
         assert f'DURING ("{START}", "{END}")' in jql
         assert jql.startswith(BASE)
 
+    def test_updated_lower_bound(self):
+        # updated >= start prunes candidates before expensive CHANGED TO scan
+        jql = build_completed_jql(BASE, START, END)
+        assert f'updated >= "{START}"' in jql
+
 
 class TestBuildInReviewJql:
     def test_single_status(self):
@@ -31,6 +36,10 @@ class TestBuildInReviewJql:
         )
         assert "'Review', 'Code Review'" in jql
 
+    def test_updated_lower_bound(self):
+        jql = build_in_review_jql(BASE, START, END, review_statuses=["Review"])
+        assert f'updated >= "{START}"' in jql
+
 
 class TestBuildActiveJql:
     def test_includes_commented(self):
@@ -42,6 +51,10 @@ class TestBuildActiveJql:
     def test_single_team_member(self):
         jql = build_active_jql(BASE, START, END, team_ids=["only-one"])
         assert "commented('2026-06-01', '2026-06-30', only-one)" in jql
+
+    def test_updated_lower_bound(self):
+        jql = build_active_jql(BASE, START, END, team_ids=["id1"])
+        assert f'updated >= "{START}"' in jql
 
 
 class TestBuildIncomingJql:
