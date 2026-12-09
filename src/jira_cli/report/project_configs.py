@@ -1,8 +1,19 @@
 PROJECT_CONFIGS = {
     "Konflux": {
-        "base_jql": "project in (KONFLUX, KFLUXINFRA, KFLUXBUGS) AND component = Performance",
+        "base_jql": (
+            "project in (KONFLUX, KFLUXINFRA, KFLUXBUGS) AND component = Performance"
+            " AND labels != GitOpsPerfScale"
+        ),
         "review_statuses": ["Review", "Code Review"],
         "team": "KONFLUX",
+    },
+    "GitOps": {
+        "base_jql": (
+            "project in (KONFLUX, KFLUXINFRA, KFLUXBUGS) AND component = Performance"
+            " AND labels = GitOpsPerfScale"
+        ),
+        "review_statuses": ["Review", "Code Review"],
+        "team": "KONFLUX-GitOps",
     },
     "Pipelines": {
         "base_jql": "project = SRVKP AND component = Performance",
