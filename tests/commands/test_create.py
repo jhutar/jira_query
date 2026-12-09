@@ -152,6 +152,9 @@ def test_create_sets_team_custom_field(mock_ctx, mock_args):
 
     create.run(mock_ctx, mock_args)
 
+    create_call_fields = mock_ctx.jira.create_issue.call_args[1]["fields"]
+    assert create_call_fields["customfield_10007"] == {"value": "lightwell-performance"}
+
     update_fields = mock_issue.update.call_args[1]["fields"]
     assert update_fields["customfield_10007"] == {"value": "lightwell-performance"}
 

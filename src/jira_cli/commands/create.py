@@ -363,6 +363,10 @@ def run(ctx, args):
     if args.components is not None:
         issue["components"] = [{"name": i} for i in args.components if i != ""]
 
+    # Set team if it was set (some projects require it at creation time)
+    if args.team is not None:
+        issue[ctx.config["custom_fields"]["team"]] = {"value": args.team}
+
     # If creating epic, we need to define epic name
     if args.type == "Epic":
         issue[ctx.config["custom_fields"]["epic_name"]] = args.summary
