@@ -2,7 +2,7 @@ PROJECT_CONFIGS = {
     "Konflux": {
         "base_jql": (
             "project in (KONFLUX, KFLUXINFRA, KFLUXBUGS) AND component = Performance"
-            " AND labels != GitOpsPerfScale"
+            " AND (labels != GitOpsPerfScale OR labels is EMPTY)"
         ),
         "review_statuses": ["Review", "Code Review"],
         "team": "KONFLUX",
@@ -34,6 +34,11 @@ PROJECT_CONFIGS = {
         ),
         "review_statuses": ["Review"],
         "team": "SAT",
+    },
+    "Lightwell": {
+        "base_jql": "project = LWLP",
+        "review_statuses": ["Review"],
+        "team": "LWLP",
     },
 }
 
